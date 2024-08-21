@@ -7,9 +7,9 @@ Turbo-reg is a Docker registry optimised for the fast pulling and pushing of doc
 
 | Image size | Normal registry | Turbo Registry | Turbo Reg + k8s adapter |
 | ---------- | --------------- | -------------- | ----------------------- |
-| 5GB |  |  |  |
-| 10GB |  |  |  |
-| 20GB |  |  |  |
+| 5GB | 82.21 |  | 10.23 |
+| 10GB | 147.00 |  | 14.75 |
+| 20GB | 270.47 |  | 23.72 |
 
 
 
