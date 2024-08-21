@@ -15,6 +15,11 @@ Benchmarks were carried out under the following conditions (unless otherwise sta
 - Every machine used was a `c3-standard-8`, in `us-central1-a` on GCP.
 - Each machine had 250GB of the default storage type, and ran Ubuntu 22.04 LTS.
 
+CLI Equivelent command to create machines: 
+```bash
+gcloud compute instances create MACHINE_NAME --project=PROJECT_ID --zone=us-central1-a --machine-type=c3-standard-8 --network-interface=network-tier=PREMIUM,nic-type=GVNIC,stack-type=IPV4_ONLY,subnet=default --maintenance-policy=MIGRATE --provisioning-model=STANDARD --service-account=596928950134-compute@developer.gserviceaccount.com --scopes=https://www.googleapis.com/auth/devstorage.read_only,https://www.googleapis.com/auth/logging.write,https://www.googleapis.com/auth/monitoring.write,https://www.googleapis.com/auth/service.management.readonly,https://www.googleapis.com/auth/servicecontrol,https://www.googleapis.com/auth/trace.append --create-disk=auto-delete=yes,boot=yes,device-name=benchmark-turbo-registry,image=projects/ubuntu-os-cloud/global/images/ubuntu-2204-jammy-v20240801,mode=rw,size=250,type=pd-balanced --no-shielded-secure-boot --shielded-vtpm --shielded-integrity-monitoring --labels=goog-ec-src=vm_add-gcloud --reservation-affinity=any
+```
+
 
 # FAQ
 
