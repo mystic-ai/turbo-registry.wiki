@@ -11,6 +11,9 @@ Turbo-reg is a Docker registry optimised for the fast pulling and pushing of doc
 | 10GB | 147.00 |  | 14.75 |
 | 20GB | 270.47 |  | 23.72 |
 
+Benchmarks were carried out under the following conditions (unless otherwise stated):
+- Every machine used was a `c3-standard-8`, in `us-central1-a` on GCP.
+- Each machine had 250GB of the default storage type, and ran Ubuntu 22.04 LTS.
 
 
 # FAQ
