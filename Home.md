@@ -5,8 +5,8 @@ Turbo-reg is a Docker registry optimised for the fast pulling and pushing of doc
 
 # Wiki
 
-1. [Home](https://github.com/mystic-ai/turbo-registry/wiki/Home)
-2. [Kubernetes](https://github.com/mystic-ai/turbo-registry/wiki/Kubernetes)
+- [Home](https://github.com/mystic-ai/turbo-registry/wiki/Home)
+- [Kubernetes](https://github.com/mystic-ai/turbo-registry/wiki/Kubernetes)
 
 # Benchmarks
 
