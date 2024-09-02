@@ -3,6 +3,11 @@ Welcome to the Turbo Registry (turbo-reg) wiki!
 
 Turbo-reg is a Docker registry optimised for the fast pulling and pushing of docker images.
 
+# Wiki
+
+1. [Home](https://github.com/mystic-ai/turbo-registry/wiki/Home)
+2. [Kubernetes](https://github.com/mystic-ai/turbo-registry/wiki/Kubernetes)
+
 # Benchmarks
 
 | Image size | Normal registry | Turbo Registry (normal docker pull) | Turbo Registry + dreg |
