@@ -15,10 +15,11 @@ sudo docker pull mysticai/turbo-registry
 and then run it with:
 
 ```shell
-sudo docker run mysticai/turbo-registry -p 8080:8080
+sudo docker run mysticai/turbo-registry -p 8080:8080 -e REGISTRY_FILE_ROOT=/data -v ./data:/data
 ```
 
-See more on authentication in [Environment Variables](#environment-variables)
+_See more on authentication in [Environment Variables](#environment-variables)_
+
 
 # Kubernetes
 
