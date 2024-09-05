@@ -39,6 +39,49 @@ services:
 
 # Kubernetes
 
+Deploying with Kubernetes is very straight forward. The below example deploys the registry with a local volume mount for low latency SSD access.
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: registry
+  namespace: registry
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: registry
+  template:
+    metadata:
+      labels:
+        app: registry
+    spec:
+      containers:
+        - image: mysticai/turbo-registry
+          imagePullPolicy: Never
+          name: registry
+          ports:
+            - containerPort: 8080
+              name: http
+              protocol: TCP
+          volumeMounts:
+            - mountPath: /data
+              name: registry-data
+          env:
+            - name: REGISTRY_USER
+              value: user
+            - name: REGISTRY_PASSWORD
+              value: password
+            - name: REGISTRY_FILE_ROOT
+              value: /data
+      volumes:
+        - name: registry
+          hostPath:
+            path: /data
+            type: Directory
+```
+
 # Environment variables
 
 - `REGISTRY_USER` (default=`user`): The authentication username.
