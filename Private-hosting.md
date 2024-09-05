@@ -21,6 +21,22 @@ sudo docker run mysticai/turbo-registry -p 8080:8080 -e REGISTRY_FILE_ROOT=/data
 _See more on authentication in [Environment Variables](#environment-variables)_
 
 
+## Docker compose
+
+```yaml
+version: 3.3
+services:
+  turbo-registry:
+    container_name: turbo-registry
+    image: mysticai/turbo-registry:latest
+    ports:
+      - 8080:8080
+    environment:
+      REGISTRY_FILE_ROOT: "/data"
+    volumes:
+      - ./data:/data
+```
+
 # Kubernetes
 
 # Environment variables
