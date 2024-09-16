@@ -2,26 +2,25 @@ While the registry itself offers out-of-the-box performance increases due to bei
 
 The system currently works through a combination of a Kubernetes daemon set and init container on your deployment.
 
-Assuming you have access to turbohub and have a valid subscription, you can create the daemonset on your cluster with the following deployment:
-```
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: node-installer
----
+# Azure integration
+
+In the below configs, please read through commented sections to make adjustments as needed.
+
+Assuming you have access to Turbohub and have a valid subscription, you can create the daemonset on your Azure cluster with the following deployment:
+```yaml
 apiVersion: apps/v1
 kind: DaemonSet
 metadata:
-  name: installer
+  name: turbo-daemon
   # namespace: my-namespace
 spec:
   selector:
     matchLabels:
-      job: installer
+      job: turbo-daemon
   template:
     metadata:
       labels:
-        job: installer
+        job: turbo-daemon
     spec:
       hostNetwork: true
       hostIPC: true
@@ -68,23 +67,14 @@ spec:
 ```
 
 And finally, deploy an image with the following:
-```
+```yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  labels:
-    workload.user.cattle.io/workloadselector: apps.deployment-default-ubuntu
-  name: ubuntu
+  name: example
 spec:
   replicas: 1
-  selector:
-    matchLabels:
-      workload.user.cattle.io/workloadselector: apps.deployment-default-ubuntu
-  template:
-    metadata:
-      labels:
-        workload.user.cattle.io/workloadselector: apps.deployment-default-ubuntu
-    spec:
+  spec:
     # Uncomment for below tolerations or custom ones
       # tolerations:
       # Uncomment for GPU machines
