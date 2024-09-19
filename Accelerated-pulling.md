@@ -95,9 +95,9 @@ spec:
         image: 1.2.3.4:8080/my-image:latest
         imagePullPolicy: IfNotPresent
       initContainers:
-        - image: turbohub.dev/mystic/dreg:latest
+        - image: turbohub.dev/mystic/turbo-puller:latest
           imagePullPolicy: Always
-          name: dreg
+          name: turbo-puller
           env:
           # These values must match those in the image above
           - name: IMAGE
