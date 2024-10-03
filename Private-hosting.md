@@ -4,6 +4,8 @@ This guide will cover a simple docker deployment as well as running on a Kuberne
 
 _Note: at the moment GCS has early support in beta but is not reccomended for use in production_
 
+__You need to register an account at [turbohub.dev](https://www.turbohub.dev/?ref=github_wiki) to get access to all images__
+
 # Docker
 
 You can pull the image by running:
