@@ -9,13 +9,13 @@ _Note: at the moment GCS has early support in beta but is not reccomended for us
 You can pull the image by running:
 
 ```shell
-sudo docker pull mysticai/turbo-registry
+sudo docker pull turbohub.dev/mystic/registry
 ```
 
 and then run it with:
 
 ```shell
-sudo docker run mysticai/turbo-registry -p 8080:8080 -e REGISTRY_FILE_ROOT=/data -v ./data:/data
+sudo docker run turbohub.dev/mystic/registry -p 8080:8080 -e REGISTRY_FILE_ROOT=/data -v ./data:/data
 ```
 
 _See more on authentication in [Environment Variables](#environment-variables)_
@@ -28,7 +28,7 @@ version: 3.3
 services:
   turbo-registry:
     container_name: turbo-registry
-    image: mysticai/turbo-registry:latest
+    image: turbohub.dev/mystic/registry:latest
     ports:
       - 8080:8080
     environment:
@@ -58,7 +58,7 @@ spec:
         app: registry
     spec:
       containers:
-        - image: mysticai/turbo-registry
+        - image: turbohub.dev/mystic/registry
           imagePullPolicy: Never
           name: registry
           ports:
